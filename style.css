@@ -1,0 +1,761 @@
+:root {
+  --bg-main: #121212;
+  --bg-card: #1b1b1b;
+  --gold: #D4AF37;
+  --text-main: #f2f2f2;
+  --text-muted: #b0b0b0;
+  --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 1rem;
+}
+
+/* HEADINGS */
+h1, h2, h3, .logo {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 0.5px;
+}
+
+/* NAVBAR - MODERN RESPONSIVE */
+.navbar {
+  position: sticky;
+  top: 0;
+  background: rgba(18, 18, 18, 0.98);
+  backdrop-filter: blur(10px);
+  padding: 1rem 2rem;
+  z-index: 10000;
+  box-shadow: 0 4px 30px rgba(212, 175, 55, 0.1);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* When mobile menu is open make header fully opaque so menu doesn't show through */
+.navbar.menu-open {
+  background: #0d0d0d;
+  backdrop-filter: none;
+  box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  animation: slideInLeft 0.6s ease;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-link {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: var(--transition);
+  padding: 0.5rem 0;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--gold);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* HAMBURGER MENU */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 0.4rem;
+}
+
+/* ensure hamburger remains on top of everything for easy tap */
+.hamburger { z-index: 10002; }
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 3px;
+  transition: var(--transition);
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(8px, 8px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* HERO */
+.hero {
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(212, 175, 55, 0.1)),
+    url('https://i.pinimg.com/736x/93/60/86/9360867db7a54b520383cccbf2f449bd.jpg') center/cover;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+  animation: shimmer 3s infinite;
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  animation: fadeInUp 1s ease 0.3s both;
+}
+
+.hero-title {
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
+  margin-bottom: 1rem;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.hero-subtitle {
+  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  color: #ddd;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+  animation: fadeInUp 1s ease 0.5s both;
+}
+
+/* BUTTON */
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), #f0ca4a);
+  color: #000;
+  padding: 1rem 2.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 50px;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  animation: fadeInUp 1s ease 0.7s both;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6);
+  transform: translateY(-3px) scale(1.05);
+  background: linear-gradient(135deg, #f0ca4a, var(--gold));
+}
+
+.btn-primary:active {
+  transform: translateY(-1px);
+}
+/* SECTIONS */
+.section {
+  padding: 5rem 2rem;
+  animation: fadeIn 0.8s ease;
+}
+
+.section.dark {
+  background: #181818;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 3rem;
+  font-size: 2.5rem;
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: expandWidth 0.8s ease;
+}
+
+/* SERVICES SECTION */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.service-card {
+  background: var(--bg-card);
+  padding: 2.5rem;
+  text-align: center;
+  border: 2px solid transparent;
+  border-radius: 15px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+  transition: var(--transition);
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+  background: linear-gradient(135deg, var(--bg-card), #2a2a2a);
+}
+
+.service-card:hover::before {
+  left: 100%;
+}
+
+.service-icon {
+  font-size: 3rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.service-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-main);
+}
+
+.service-card .price {
+  font-size: 1.8rem;
+  color: var(--gold);
+  font-weight: 700;
+  margin-top: 1rem;
+}
+
+/* GALLERY */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 15px;
+  transition: var(--transition);
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.08) rotate(1deg);
+  box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+  filter: brightness(1.1);
+}
+
+/* BOOKING FORM */
+.booking-form {
+  background: var(--bg-card);
+  padding: 3rem;
+  border-radius: 15px;
+  max-width: 600px;
+  margin: 2rem auto;
+  border: 1px solid #2a2a2a;
+  animation: slideInUp 0.8s ease;
+}
+
+.booking-form input,
+.booking-form select {
+  width: 100%;
+  padding: 1rem;
+  margin-bottom: 1.2rem;
+  background: #252525;
+  color: var(--text-main);
+  border: 2px solid #2a2a2a;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: 'Montserrat', sans-serif;
+  transition: var(--transition);
+}
+
+.booking-form input:focus,
+.booking-form select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+  background: #2a2a2a;
+}
+
+.booking-form input::placeholder {
+  color: #888;
+}
+
+.booking-form button {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+
+/* TESTIMONIALS */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.testimonial {
+  background: var(--bg-card);
+  padding: 2rem;
+  border-radius: 12px;
+  border-left: 5px solid var(--gold);
+  position: relative;
+  transition: var(--transition);
+  overflow: hidden;
+}
+
+.testimonial::before {
+  content: '"';
+  position: absolute;
+  top: -20px;
+  left: 10px;
+  font-size: 6rem;
+  color: rgba(212, 175, 55, 0.1);
+  font-family: 'Playfair Display', serif;
+}
+
+.testimonial:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
+  background: linear-gradient(135deg, var(--bg-card), #2a2a2a);
+}
+
+.testimonial .stars {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.testimonial p {
+  font-style: italic;
+  color: #ddd;
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+.testimonial .author {
+  display: block;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* FOOTER */
+.footer {
+  background: #0d0d0d;
+  padding: 3rem 2rem 1.5rem;
+  border-top: 1px solid #2a2a2a;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-column {
+  animation: fadeInUp 0.8s ease;
+}
+
+.footer-column h3,
+.footer-column h4 {
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.footer-column p {
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+  transition: var(--transition);
+}
+
+.footer-column p:hover {
+  color: var(--gold);
+}
+
+.footer-column.socials {
+  display: flex;
+  flex-direction: column;
+}
+
+.social-link {
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 1.5rem;
+  transition: var(--transition);
+  margin-right: 1rem;
+  display: inline-block;
+}
+
+.social-link:hover {
+  transform: translateY(-3px) scale(1.2);
+  color: #f0ca4a;
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid #2a2a2a;
+  color: var(--text-muted);
+}
+
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes expandWidth {
+  from {
+    width: 0;
+  }
+  to {
+    width: 80px;
+  }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+    /* Keep hamburger above the nav menu so the icon remains tappable
+       even when the menu is open. Use a high value consistent with
+       desktop value (but scoped to mobile). */
+    z-index: 10003;
+  }
+
+  .nav-menu {
+    /* Use fixed so menu sits above any later content (hero).
+       Closed state: remove padding and hide overflow to prevent
+       any content (borders/margins) from peeking out when collapsed.
+       Padding is added only in the open state (.active). */
+    position: fixed;
+    top: var(--header-height, 56px);
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: #0d0d0d;
+    flex-direction: column;
+    gap: 0;
+    /* No padding when closed to avoid visible sliver */
+    padding: 0;
+    max-height: 0;
+    /* Hide overflow when closed so content cannot show through */
+    overflow: hidden;
+    /* Animate max-height and padding together for a smooth reveal */
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    /* Sit above header so menu items are visible */
+    z-index: 10001;
+    -webkit-overflow-scrolling: touch;
+    /* Disable pointer events when closed to avoid accidental taps */
+    pointer-events: none;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  }
+
+  .nav-menu.active {
+    /* Open state: allow scrolling only when open, and add padding */
+    max-height: 70vh;
+    padding: 2rem 0;
+    overflow-y: auto;
+    /* Re-enable interactions when open */
+    pointer-events: auto;
+  }
+
+  .nav-link {
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #2a2a2a;
+    display: block;
+    width: 100%;
+    pointer-events: auto;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  .nav-link.active {
+    color: var(--gold);
+    background: rgba(212, 175, 55, 0.1);
+  }
+
+  .hero {
+    height: 70vh;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .section {
+    padding: 3rem 1.5rem;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .services-grid,
+  .testimonials-grid,
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-form {
+    padding: 2rem 1.5rem;
+  }
+
+  .btn-primary {
+    padding: 0.9rem 2rem;
+    font-size: 0.95rem;
+  }
+
+  .navbar {
+    padding: 0.8rem 1rem;
+  }
+
+  .navbar-container {
+    padding: 0;
+    position: relative;
+  }
+
+  .logo {
+    font-size: 1.3rem;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .footer-column.socials .social-link {
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 2rem 1rem;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+  }
+
+  .hero-title {
+    font-size: 1.5rem;
+  }
+
+  .btn-primary {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .service-card {
+    padding: 1.5rem;
+  }
+
+  .booking-form {
+    padding: 1.5rem 1rem;
+  }
+
+  .booking-form input,
+  .booking-form select {
+    padding: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .testimonial {
+    padding: 1.5rem;
+  }
+
+  .logo {
+    font-size: 1.1rem;
+  }
+
+  .navbar {
+    padding: 0.6rem 1rem;
+  }
+
+  .footer-container {
+    gap: 1rem;
+  }
+}
+
+/* SCROLL ANIMATION */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.scroll-animate.active {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Prevent background scroll when mobile menu is open */
+body.no-scroll {
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* Remove underline from logo link */
+.logo-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Also prevent underline on hover / active */
+.logo-link:hover,
+.logo-link:focus,
+.logo-link:active {
+  text-decoration: none;
+  color: inherit;
+}

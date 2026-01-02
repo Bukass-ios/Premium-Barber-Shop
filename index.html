@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Sharp Cut | Premium Barber Shop</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar-container">
+     <!-- LOGO (Reloads page like Facebook) -->
+    <a href="index.html" class="logo-link">
+      <div class="logo">
+        <i class="fas fa-cut"></i>The Sharp Cut
+      </div>
+    </a>
+      
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      
+      <nav class="nav-menu" id="navMenu">
+        <a href="#hero" class="nav-link">Home</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#booking" class="nav-link">Booking</a>
+        <a href="#testimonials" class="nav-link">Reviews</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Precision. Style. Confidence.</h1>
+      <p class="hero-subtitle">Premium grooming experience for modern gentlemen</p>
+      <a href="#booking" class="btn-primary">Book Now</a>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section">
+    <div class="container">
+      <h2 class="section-title">Services & Pricing</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-cut"></i>
+          </div>
+          <h3>Fade Haircut</h3>
+          <p class="price">₵60</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fa-solid fa-user-beard"></i></i>
+          </div>
+          <h3>Beard Trim</h3>
+          <p class="price">₵40</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-spa"></i>
+          </div>
+          <h3>Hot Towel Shave</h3>
+          <p class="price">₵50</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-crown"></i>
+          </div>
+          <h3>Full Grooming</h3>
+          <p class="price">₵100</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- GALLERY -->
+<section id="gallery" class="section">
+  <div class="container">
+    <h2 class="section-title">Our Work</h2>
+
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5">
+      <img src="https://i.pinimg.com/736x/63/9b/3f/639b3fa661578fa4571d8e6de1366153.jpg">
+      <img src="https://images.unsplash.com/photo-1521119989659-a83eee488004">
+      <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70">
+            <img src="https://i.pinimg.com/736x/9f/32/b3/9f32b39fc9fa518339e4dd14af857b2f.jpg">
+      <img src="https://i.pinimg.com/736x/a2/fe/81/a2fe81b73059819bb7e642ad55f46bae.jpg">
+    </div>
+  </div>
+</section>
+              
+
+  <!-- BOOKING -->
+<section id="booking" class="section">
+  <div class="container">
+    <h2 class="section-title">Book an Appointment</h2>
+
+    <form id="bookingForm" class="booking-form">
+      <input type="text" id="name" placeholder="Full Name" required>
+
+      <select id="service" required>
+        <option value="">Select Service</option>
+        <option>Fade Haircut</option>
+        <option>Beard Trim</option>
+        <option>Hot Towel Shave</option>
+      </select>
+
+      <select id="barber" required>
+        <option value="">Select Barber</option>
+        <option>James</option>
+        <option>Michael</option>
+        <option>Daniel</option>
+      </select>
+
+      <input type="date" id="date" required>
+      <input type="time" id="time" required>
+
+      <button type="submit" class="btn-primary">
+        Book via WhatsApp
+      </button>
+    </form>
+  </div>
+</section>
+
+
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="section dark">
+    <div class="container">
+      <h2 class="section-title">What Clients Say</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"Best barber experience I've ever had!"</p>
+          <span class="author">- Alex</span>
+        </div>
+        <div class="testimonial">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"Clean cuts and professional service."</p>
+          <span class="author">- Samuel</span>
+        </div>
+        <div class="testimonial">
+          <div class="stars">⭐⭐⭐⭐☆</div>
+          <p>"Highly recommended. Worth every cedi."</p>
+          <span class="author">- Ibrahim</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3><i class="fas fa-cut"></i> The Sharp Cut</h3>
+        <p>📍 Tamale, Ghana</p>
+        <p>📞 +233 20 000 0000</p>
+      </div>
+      <div class="footer-column">
+        <h4>Business Hours</h4>
+        <p>Mon - Sat: 9AM - 8PM</p>
+        <p>Sunday: Closed</p>
+      </div>
+      <div class="footer-column socials">
+        <h4>Follow Us</h4>
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 The Sharp Cut. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>
